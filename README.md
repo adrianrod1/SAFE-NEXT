@@ -2,7 +2,7 @@
 
 ![SAFE](assets/SAFE.png)
 
-**NOTE:** SAFE NEXT is the next iteration of SAFE keeping it keeping it competitive to current market competition and trends 
+**NOTE:** SAFE NEXT is the next iteration of SAFE keeping it competitive to current market competition and trends 
 
 **Description:** SAFE transforms business policies into testable, enforceable and independently verifiable rules for autonomous AI agents, without requiring businesses to replace their existing agent infrastructure.
 
