@@ -1,13 +1,15 @@
 [project]
 name = "safe"
 version = "0.1.0"
-description = "Add your description here"
+description = "Secure Agentic Framework Enforcement"
 readme = "README.md"
 authors = [
     { name = "arod", email = "arodriguez8254@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "pydantic>=2.14.4",
+]
 
 [project.scripts]
 safe = "safe:main"
@@ -15,3 +17,43 @@ safe = "safe:main"
 [build-system]
 requires = ["uv_build>=0.11.3,<0.12.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.170.27",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # Python style errors
+    "F",    # Pyflakes
+    "I",    # Import sorting
+    "B",    # Potential bugs
+    "UP",   # Modern Python syntax
+    "SIM",  # Code simplification
+]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.coverage.run]
+source = ["safe_next"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
